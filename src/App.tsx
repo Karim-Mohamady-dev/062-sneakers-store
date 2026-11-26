@@ -7,7 +7,7 @@ import { dicts, initialLang, t, type Lang } from './i18n';
 type Stock = 'in' | 'low' | 'out';
 type Product = {
   id: string; nameEn: string; nameAr: string; brand: string; category: string;
-  price: number; sizes: number[]; stock: Stock; color: string; isNew: boolean; pop: number;
+  price: number; sizes: number[]; stock: Stock; color: string; isNew: boolean; pop: number; image: string;
 };
 type CartItem = { id: string; size: number; qty: number };
 
@@ -16,18 +16,18 @@ const CART_KEY = '062-stride-cart-v1';
 const WISH_KEY = '062-stride-wish-v1';
 
 const PRODUCTS: Product[] = [
-  { id: 's1', nameEn: 'Velocity Run 3', nameAr: 'فيلوسيتي ران 3', brand: 'Apex', category: 'running', price: 129.47, sizes: [40, 41, 42, 43, 44, 45], stock: 'in', color: '#ea580c', isNew: true, pop: 96 },
-  { id: 's2', nameEn: 'Court Classic White', nameAr: 'كورت كلاسيك أبيض', brand: 'Northway', category: 'court', price: 89.93, sizes: [40, 41, 42, 43, 44], stock: 'in', color: '#f5f5f4', isNew: false, pop: 88 },
-  { id: 's3', nameEn: 'Trail Ridge GTX', nameAr: 'ترايل ريدج GTX', brand: 'Summit', category: 'running', price: 154.21, sizes: [41, 42, 43, 44, 45, 46], stock: 'low', color: '#365314', isNew: true, pop: 74 },
-  { id: 's4', nameEn: 'Street Flow Low', nameAr: 'ستريت فلو لو', brand: 'Mono', category: 'lifestyle', price: 74.58, sizes: [40, 41, 42, 43], stock: 'in', color: '#181818', isNew: false, pop: 91 },
-  { id: 's5', nameEn: 'Air Glide Knit', nameAr: 'إير جلايد نيت', brand: 'Apex', category: 'running', price: 139.64, sizes: [42, 43, 44, 45], stock: 'out', color: '#0ea5e9', isNew: false, pop: 82 },
-  { id: 's6', nameEn: 'Retro Hoop 82', nameAr: 'ريترو هوب 82', brand: 'Northway', category: 'court', price: 109.37, sizes: [40, 41, 42, 43, 44, 45], stock: 'in', color: '#b45309', isNew: false, pop: 79 },
-  { id: 's7', nameEn: 'Cloud Stepper', nameAr: 'كلاود ستيبر', brand: 'Mono', category: 'lifestyle', price: 99.82, sizes: [40, 42, 43, 44], stock: 'low', color: '#f9a8d4', isNew: true, pop: 85 },
-  { id: 's8', nameEn: 'Tempo Sprint', nameAr: 'تيمبو سبرينت', brand: 'Veloce', category: 'running', price: 119.19, sizes: [41, 42, 43, 44, 45], stock: 'in', color: '#dc2626', isNew: false, pop: 93 },
-  { id: 's9', nameEn: 'Canvas Daily', nameAr: 'كانفس ديلي', brand: 'Mono', category: 'lifestyle', price: 59.71, sizes: [40, 41, 42, 43, 44], stock: 'in', color: '#fef3c7', isNew: false, pop: 67 },
-  { id: 's10', nameEn: 'Skyline Runner', nameAr: 'سكاي لاين رانر', brand: 'Veloce', category: 'running', price: 144.86, sizes: [42, 43, 44, 45, 46], stock: 'low', color: '#312e81', isNew: true, pop: 71 },
-  { id: 's11', nameEn: 'Heritage Court Mid', nameAr: 'هيريتاج كورت ميد', brand: 'Summit', category: 'court', price: 124.53, sizes: [41, 42, 43, 44], stock: 'in', color: '#78350f', isNew: false, pop: 76 },
-  { id: 's12', nameEn: 'Night Shift Runner', nameAr: 'نايت شيفت رانر', brand: 'Apex', category: 'running', price: 134.29, sizes: [40, 41, 42, 43, 44, 45], stock: 'out', color: '#1f2937', isNew: false, pop: 69 },
+  { id: 's1', nameEn: 'Velocity Run 3', nameAr: 'فيلوسيتي ران 3', brand: 'Apex', category: 'running', price: 129.47, sizes: [40, 41, 42, 43, 44, 45], stock: 'in', color: '#ea580c', isNew: true, pop: 96, image: 'https://images.pexels.com/photos/1027130/pexels-photo-1027130.jpeg?cs=tinysrgb&dpr=1&w=500' },
+  { id: 's2', nameEn: 'Court Classic White', nameAr: 'كورت كلاسيك أبيض', brand: 'Northway', category: 'court', price: 89.93, sizes: [40, 41, 42, 43, 44], stock: 'in', color: '#f5f5f4', isNew: false, pop: 88, image: 'https://images.pexels.com/photos/18202585/pexels-photo-18202585/free-photo-of-white-nike-trainers.jpeg?cs=tinysrgb&dpr=1&w=500' },
+  { id: 's3', nameEn: 'Trail Ridge GTX', nameAr: 'ترايل ريدج GTX', brand: 'Summit', category: 'running', price: 154.21, sizes: [41, 42, 43, 44, 45, 46], stock: 'low', color: '#365314', isNew: true, pop: 74, image: 'https://images.pexels.com/photos/31064307/pexels-photo-31064307/free-photo-of-close-up-of-green-sneakers-on-pavement-outdoors.jpeg?cs=tinysrgb&dpr=1&w=500' },
+  { id: 's4', nameEn: 'Street Flow Low', nameAr: 'ستريت فلو لو', brand: 'Mono', category: 'lifestyle', price: 74.58, sizes: [40, 41, 42, 43], stock: 'in', color: '#181818', isNew: false, pop: 91, image: 'https://images.pexels.com/photos/28953577/pexels-photo-28953577/free-photo-of-casual-black-sneakers-on-pavement-outdoors.jpeg?cs=tinysrgb&dpr=1&w=500' },
+  { id: 's5', nameEn: 'Air Glide Knit', nameAr: 'إير جلايد نيت', brand: 'Apex', category: 'running', price: 139.64, sizes: [42, 43, 44, 45], stock: 'out', color: '#0ea5e9', isNew: false, pop: 82, image: 'https://images.pexels.com/photos/15398044/pexels-photo-15398044/free-photo-of-shoes-and-socks-of-sitting-people.jpeg?cs=tinysrgb&dpr=1&w=500' },
+  { id: 's6', nameEn: 'Retro Hoop 82', nameAr: 'ريترو هوب 82', brand: 'Northway', category: 'court', price: 109.37, sizes: [40, 41, 42, 43, 44, 45], stock: 'in', color: '#b45309', isNew: false, pop: 79, image: 'https://images.pexels.com/photos/11962269/pexels-photo-11962269.jpeg?cs=tinysrgb&dpr=1&w=500' },
+  { id: 's7', nameEn: 'Cloud Stepper', nameAr: 'كلاود ستيبر', brand: 'Mono', category: 'lifestyle', price: 99.82, sizes: [40, 42, 43, 44], stock: 'low', color: '#f9a8d4', isNew: true, pop: 85, image: 'https://images.pexels.com/photos/3375910/pexels-photo-3375910.jpeg?cs=tinysrgb&dpr=1&w=500' },
+  { id: 's8', nameEn: 'Tempo Sprint', nameAr: 'تيمبو سبرينت', brand: 'Veloce', category: 'running', price: 119.19, sizes: [41, 42, 43, 44, 45], stock: 'in', color: '#dc2626', isNew: false, pop: 93, image: 'https://images.pexels.com/photos/13450843/pexels-photo-13450843.jpeg?cs=tinysrgb&dpr=1&w=500' },
+  { id: 's9', nameEn: 'Canvas Daily', nameAr: 'كانفس ديلي', brand: 'Mono', category: 'lifestyle', price: 59.71, sizes: [40, 41, 42, 43, 44], stock: 'in', color: '#fef3c7', isNew: false, pop: 67, image: 'https://images.pexels.com/photos/4901935/pexels-photo-4901935.jpeg?cs=tinysrgb&dpr=1&w=500' },
+  { id: 's10', nameEn: 'Skyline Runner', nameAr: 'سكاي لاين رانر', brand: 'Veloce', category: 'running', price: 144.86, sizes: [42, 43, 44, 45, 46], stock: 'low', color: '#312e81', isNew: true, pop: 71, image: 'https://images.pexels.com/photos/29548615/pexels-photo-29548615/free-photo-of-trendy-sneakers-on-urban-street.jpeg?cs=tinysrgb&dpr=1&w=500' },
+  { id: 's11', nameEn: 'Heritage Court Mid', nameAr: 'هيريتاج كورت ميد', brand: 'Summit', category: 'court', price: 124.53, sizes: [41, 42, 43, 44], stock: 'in', color: '#78350f', isNew: false, pop: 76, image: 'https://images.pexels.com/photos/1851174/pexels-photo-1851174.jpeg?cs=tinysrgb&dpr=1&w=500' },
+  { id: 's12', nameEn: 'Night Shift Runner', nameAr: 'نايت شيفت رانر', brand: 'Apex', category: 'running', price: 134.29, sizes: [40, 41, 42, 43, 44, 45], stock: 'out', color: '#1f2937', isNew: false, pop: 69, image: 'https://images.pexels.com/photos/3193204/pexels-photo-3193204.jpeg?cs=tinysrgb&dpr=1&w=500' },
 ];
 
 const BRANDS = ['Apex', 'Northway', 'Summit', 'Mono', 'Veloce'];
@@ -143,8 +143,8 @@ export default function App() {
     return (
       <article key={p.id} className="overflow-hidden rounded-2xl border border-[#e3e3e3] motion-hover hover:shadow-lg">
         <button type="button" onClick={() => { setDetail(p); setSize(null); setSizeErr(''); }} className="block w-full text-start" aria-label={nameOf(p)}>
-          <span className="relative flex h-40 items-center justify-center" style={{ backgroundColor: p.color }}>
-            <Sneaker size={96} weight="fill" className="text-white/90" />
+          <span className="relative block h-40 overflow-hidden">
+            <img src={p.image} alt={nameOf(p)} loading="lazy" className="h-full w-full object-cover" />
             {p.isNew && <span className="caption-4 absolute top-2 start-2 rounded-full bg-[#181818] px-2 py-1 text-white">{tr('new')}</span>}
           </span>
         </button>
@@ -284,8 +284,8 @@ export default function App() {
               </div>
               <button type="button" onClick={() => setDetail(null)} className="rounded-lg p-2 motion-hover hover:bg-[#f5f5f4]" aria-label={tr('close')}><X size={18} /></button>
             </div>
-            <div className="mt-4 flex h-40 items-center justify-center rounded-2xl" style={{ backgroundColor: detail.color }}>
-              <Sneaker size={120} weight="fill" className="text-white/90" />
+            <div className="mt-4 h-40 overflow-hidden rounded-2xl">
+              <img src={detail.image} alt={nameOf(detail)} loading="lazy" className="h-full w-full object-cover" />
             </div>
             <div className="mt-4 flex items-center justify-between">
               <span className="heading-5">${detail.price.toFixed(2)}</span>
@@ -332,7 +332,7 @@ export default function App() {
                     if (!p) return null;
                     return (
                       <li key={`${item.id}-${item.size}`} className="flex items-center gap-3 rounded-xl border border-[#e3e3e3] p-3">
-                        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg" style={{ backgroundColor: p.color }}><Sneaker size={28} weight="fill" className="text-white" /></span>
+                        <img src={p.image} alt="" loading="lazy" className="h-12 w-12 shrink-0 rounded-lg object-cover" />
                         <span className="min-w-0 flex-1">
                           <span className="body-5 block truncate">{nameOf(p)}</span>
                           <span className="caption-5 block text-[#666666]">{tr('size')} {item.size} · ${(p.price * item.qty).toFixed(2)}</span>
